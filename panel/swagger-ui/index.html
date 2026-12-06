@@ -1,0 +1,35 @@
+<!doctype html>
+<html lang="es">
+<head>
+  <meta charset="utf-8">
+  <meta name="viewport" content="width=device-width, initial-scale=1">
+  <title>CYSA · Swagger UI de la API IoT</title>
+  <link rel="stylesheet" href="/swagger-ui/swagger-ui.css">
+  <link rel="stylesheet" href="/swagger-ui/ayuda.css">
+  <script src="/swagger-ui/swagger-ui-bundle.js" defer></script>
+  <script src="/swagger-ui/init.js" type="module"></script>
+</head>
+<body>
+  <aside class="swagger-help" aria-labelledby="swagger-help-title">
+    <h1 id="swagger-help-title">API IoT de CYSA</h1>
+    <p>Para consultar por fechas, abre <strong>GET /api/conteos</strong>, pulsa
+      <strong>Try it out</strong> y completa <code>desde</code> y <code>hasta</code>.
+      Ejemplo en hora de Bolivia: <code>2026-12-06T00:00:00-04:00</code> a
+      <code>2026-12-07T00:00:00-04:00</code>.</p>
+    <button class="keycloak-login" id="keycloak-login" type="button" disabled>Autorizar con Keycloak</button>
+    <p id="keycloak-status" role="status" aria-live="polite"></p>
+    <details>
+      <summary>Ingresar un JWT manualmente</summary>
+      <ol>
+        <li>Entra a <a href="/" target="_blank" rel="noopener">CYSA</a> e inicia sesión con tu cuenta.</li>
+        <li>En esa pestaña, abre <strong>F12 → Red</strong> y haz una consulta de conteos.</li>
+        <li>Selecciona la solicitud <code>conteos?desde=…</code>. En <strong>Encabezados de solicitud</strong>,
+          copia el valor de <code>Authorization</code> que aparece después de <code>Bearer </code>.</li>
+        <li>Vuelve a Swagger, pulsa <strong>Authorize</strong> y pega solo el token.</li>
+      </ol>
+      <p>Usa tu token en esta instalación local y vuelve a copiarlo si vence. El rol de tu cuenta determina qué operaciones puedes ejecutar.</p>
+    </details>
+  </aside>
+  <div id="swagger-ui"></div>
+</body>
+</html>

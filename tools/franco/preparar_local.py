@@ -56,7 +56,9 @@ def main():
         realm=json.loads((root/'identidad/realm.template.json').read_text(encoding='utf-8'))
         for client in realm['clients']:
             if client['clientId']=='cysa-panel':
-                client['redirectUris']=[a.public_panel+'/'];client['webOrigins']=[a.public_panel];client['attributes']['post.logout.redirect.uris']=a.public_panel+'/'
+                client['redirectUris']=[a.public_panel+'/',a.public_panel+'/swagger']
+                client['webOrigins']=[a.public_panel]
+                client['attributes']['post.logout.redirect.uris']=a.public_panel+'/'
         realm['users']=[{'username':n,'enabled':True,'emailVerified':True,'firstName':'Administración' if n=='administrador' else 'Operación','lastName':'CYSA',
           'email':n+'@cysa.example','realmRoles':[n],'requiredActions':[],
           'credentials':[{'type':'password','value':passwords[n],'temporary':False}]} for n in ['operador','administrador']]

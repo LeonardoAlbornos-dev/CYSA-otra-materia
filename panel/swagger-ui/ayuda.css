@@ -1,0 +1,41 @@
+.swagger-help {
+  max-width: 1460px;
+  margin: 1rem auto;
+  padding: 0 20px;
+  color: #263849;
+  font: 1rem/1.55 system-ui, sans-serif;
+}
+
+.swagger-help h1 {
+  margin: 0;
+  font-size: 1.4rem;
+}
+
+.swagger-help summary {
+  cursor: pointer;
+  font-weight: 600;
+}
+
+.swagger-help code {
+  overflow-wrap: anywhere;
+}
+
+.keycloak-login {
+  border: 1px solid #17634e;
+  border-radius: .35rem;
+  background: #17634e;
+  color: #fff;
+  padding: .5rem .8rem;
+  font: 600 1rem system-ui, sans-serif;
+  cursor: pointer;
+}
+
+.keycloak-login:focus-visible {
+  outline: 3px solid #285988;
+  outline-offset: 3px;
+}
+
+.keycloak-login:disabled {
+  opacity: .65;
+  cursor: wait;
+}

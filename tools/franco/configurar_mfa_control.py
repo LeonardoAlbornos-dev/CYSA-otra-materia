@@ -50,7 +50,8 @@ def configurar_flujo(kc):
     return next(f for f in flows if f['alias']==alias)
 
 def configurar(root):
-    env=read_env(Path(root)/'infra/.env');base=env.get('KEYCLOAK_PUBLIC_URL','http://localhost:8080')
+    root=Path(root)
+    env=read_env(root/'infra/.env');base=env.get('KEYCLOAK_PUBLIC_URL','http://localhost:8080')
     # Administración local: evitar el reintento IPv6 de Windows en cada petición.
     base=base.replace('://localhost:', '://127.0.0.1:')
     kc=KeycloakUsers(base=base,realm='cysa')
@@ -72,7 +73,8 @@ def configurar(root):
     import os
     panel=os.environ.get('CYSA_OPERACION_URL','http://localhost:5184').rstrip('/')
     web=os.environ.get('CYSA_WEB_URL','http://localhost:15183').rstrip('/')
-    for redirect,origin in [(panel+'/',panel),(web+'/proyecto',web)]:
+    iot=json.loads((root/'panel/config.json').read_text(encoding='utf-8'))['redirectUri'].rstrip('/')
+    for redirect,origin in [(panel+'/',panel),(web+'/proyecto',web),(iot+'/swagger',iot)]:
         if redirect not in client['redirectUris']:client['redirectUris'].append(redirect)
         if origin not in client['webOrigins']:client['webOrigins'].append(origin)
     logout=client['attributes'].get('post.logout.redirect.uris','').split('##')

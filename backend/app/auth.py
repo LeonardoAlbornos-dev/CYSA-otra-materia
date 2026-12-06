@@ -3,7 +3,12 @@ import jwt
 from jwt import PyJWKClient
 from fastapi import Depends,HTTPException,Request
 from fastapi.security import HTTPAuthorizationCredentials,HTTPBearer
-bearer=HTTPBearer(auto_error=False)
+bearer=HTTPBearer(
+    bearerFormat='JWT',
+    scheme_name='KeycloakJWT',
+    description='Pega el token de acceso de Keycloak sin el prefijo Bearer. Swagger agrega ese prefijo al enviar la solicitud.',
+    auto_error=False,
+)
 _jwks=None
 def principal(credentials:HTTPAuthorizationCredentials|None=Depends(bearer)):
     global _jwks
